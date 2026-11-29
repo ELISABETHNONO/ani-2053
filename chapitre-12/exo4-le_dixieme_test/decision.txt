@@ -1,0 +1,8 @@
+Le dixième test :
+Le dixième test vérifie qu'un temps négatif ne fait pas reculer le compteur de temps écoulé. Il est important pour garantir la stabilité du mécanisme de sauvegarde.
+
+Il passait du premier coup :
+oui
+
+La décision :
+Le code était correct. Le test supplémentaire confirme que les durées négatives sont ignorées et que le compteur avance normalement avec les durées positives.
