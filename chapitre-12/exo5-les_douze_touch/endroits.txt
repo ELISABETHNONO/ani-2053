@@ -1,0 +1,22 @@
+main.cpp:624 ajout ETOILE
+main.cpp:693 déplacement ETOILE
+main.cpp:1214 échelle ETOILE
+main.cpp:1229 rotation ETOILE
+main.cpp:1243 miroir ETOILE
+main.cpp:1441 opacité ETOILE
+main.cpp:698 suppression ETOILE
+main.cpp:731 profondeur ETOILE
+main.cpp:1271 rangement ETOILE
+main.cpp:1100 trait ETOILE
+main.cpp:1434 effacement ETOILE
+main.cpp:978 ouverture SANS_ETOILE
+
+Le treizième : main.cpp:1268 genre absent
+
+Comment je l'ai trouvé :
+
+J'ai recherché les appels aux fonctions de modification de la planche dans main.cpp, puis les écritures directes dans les propriétés des éléments. J'ai comparé ces emplacements avec les affectations de boardDirty = true pour identifier les modifications signalées.
+
+Ce que l'étoile change au branchement :
+
+L'étoile indique qu'une modification de la planche a été signalée par boardDirty. Pour brancher Touch, il faut appeler cette fonction à la fin de chaque geste qui modifie réellement les données sauvegardées : déplacement, échelle, rotation et dessin notamment. Les autres modifications doivent également appeler Touch au moment où elles sont effectuées. L'étoile ne détecte pas automatiquement les changements : elle dépend des endroits où boardDirty est explicitement mis à true.

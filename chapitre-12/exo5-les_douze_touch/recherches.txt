@@ -1,0 +1,127 @@
+Commit du moteur :
+Commande :
+git log -1 --format=%h
+
+Résultat :
+9c3fad332
+
+Les appels :
+
+Commande :
+Select-String -Path .\Applications\NkRef\src\NkRef\main.cpp -Pattern "AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes"
+
+Résultats :
+624: board.AddItem(world, w, h, NkString(path));
+666: board.AddItem(world, clip.width, clip.height, NkString());
+693: board.MoveSelected({dx / view.zoom, dy / view.zoom});
+696: removeSelected = [&]() {
+698: board.RemoveSelected(removed);
+731: board.RaiseActive(up);
+1100: board.BeginStroke(...)
+1195: board.AppendStrokePoint(...)
+1241: removeSelected();
+1243: board.MirrorSelected(true);
+1246: board.MirrorSelected(false);
+1271: board.Pack(16.0f);
+1332: board.Pack(16.0f);
+1396: board.Pack(16.0f);
+1430: board.UndoStroke();
+1434: board.ClearStrokes();
+1448: removeSelected();
+1579: board.Pack(16.0f);
+1659: removeSelected();
+
+Ce que le fichier garde :
+
+Commande :
+Select-String -Path .\Applications\NkRef\src\NkRef\main.cpp -Pattern "NkRefSerialize\("
+
+Résultat :
+897: nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+
+Commande :
+Select-String -Path .\Applications\NkRef\src\NkRef\main.cpp -Pattern "it\.scale|it\.rotationDeg|it\.opacity|mirrorX|mirrorY"
+
+Résultats :
+1117: grabScale = it.scale;
+1130: grabRotDeg = it.rotationDeg;
+1214: it.scale = s;
+1229: it.rotationDeg = rot;
+1441: SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f)
+1443: Checkbox(gui, "Miroir X (X)", it.mirrorX)
+1445: Checkbox(gui, "Miroir Y (Y)", it.mirrorY)
+1648: contrôle de l'opacité
+1650: contrôle du miroir X
+1652: contrôle du miroir Y
+
+L'étoile :
+
+Commande :
+Select-String -Path .\Applications\NkRef\src\NkRef\main.cpp -Pattern "boardDirty = true"
+
+Résultats :
+627: boardDirty = true
+669: boardDirty = true
+706: boardDirty = true
+739: boardDirty = true
+1173: boardDirty = true
+1244: boardDirty = true
+1247: boardDirty = true
+1272: boardDirty = true
+1333: boardDirty = true
+1397: boardDirty = true
+1431: boardDirty = true
+1435: boardDirty = true
+1442: boardDirty = true
+1444: boardDirty = true
+1446: boardDirty = true
+1581: boardDirty = true
+1649: boardDirty = true
+1651: boardDirty = true
+1653: boardDirty = true
+
+Ouverture et état chargé :
+
+Commande :
+Get-Content .\Applications\NkRef\src\NkRef\main.cpp | Select-Object -Skip 960 -First 45
+
+Résultats importants :
+board.items.PushBack(li.item);
+board.strokes = traits::NkMove(strokes);
+view = loadedView;
+showGrid = loadedGrid;
+darkTheme = loadedDark;
+boardPath = path;
+boardDirty = false;
+
+Grille :
+
+Commande :
+Get-Content .\Applications\NkRef\src\NkRef\main.cpp | Select-Object -Skip 1260 -First 20
+
+Résultat :
+showGrid = !showGrid;
+board.Pack(16.0f);
+boardDirty = true;
+
+Thème :
+
+Commande :
+Get-Content .\Applications\NkRef\src\NkRef\main.cpp | Select-Object -Skip 1488 -First 25
+
+Résultats :
+darkTheme = true;
+darkTheme = false;
+
+Opacité et miroir :
+
+Commande :
+Get-Content .\Applications\NkRef\src\NkRef\main.cpp | Select-Object -Skip 1435 -First 20
+
+Résultats :
+if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+    boardDirty = true;
+if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+    boardDirty = true;
+if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+    boardDirty = true;
