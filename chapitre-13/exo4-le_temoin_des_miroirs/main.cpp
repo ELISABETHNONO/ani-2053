@@ -1,15 +1,23 @@
- #include <iostream>
+#include <iostream>
 #include <string>
 
 using namespace std;
 
 int main()
 {
-    string mot, mode;
-    cin >> mot >> mode;
+     string mot, mode;
+
+    if (!(cin >> mot >> mode))
+    {
+        return 0;
+    }
 
     int n;
-    cin >> n;
+
+    if (!(cin >> n) || n < 0)
+    {
+        return 0;
+    }
 
     int echecs = 0;
     int aveugles = 0;
