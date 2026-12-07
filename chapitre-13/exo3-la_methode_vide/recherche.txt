@@ -1,0 +1,20 @@
+commit : 590c84c0
+
+La commande :
+$files = git grep -l -I "override" -- "*.h" "*.hpp" "*.cpp"
+$pattern = '(?s)\boverride\b[^;{}]*\{\s*\}'
+$found = @()
+
+foreach ($file in $files) {
+    $content = Get-Content $file -Raw
+    foreach ($match in [regex]::Matches($content, $pattern)) {
+        $line = ($content.Substring(0, $match.Index) -split "`n").Count
+        $found += "$file`:$line"
+    }
+}
+
+$found
+"Nombre trouvé : $($found.Count)"
+
+
+Le nombre trouvé : 63

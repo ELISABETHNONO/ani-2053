@@ -1,0 +1,13 @@
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:19 NkNoopCameraBackend::Shutdown JUSTIFIEE COMMENTEE — Le fichier présente explicitement ce backend comme un stub sans caméra réelle.
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:35 NkNoopCameraBackend::SetHotPlugCallback JUSTIFIEE COMMENTEE — Un backend sans matériel caméra n'a pas de branchement à surveiller.
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:60 NkNoopCameraBackend::SetFrameCallback JUSTIFIEE COMMENTEE — Le backend fictif ne reçoit aucune image réelle à transmettre.
+
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:397 DistortionEffect::Reset JUSTIFIEE MUETTE — L'effet de distorsion ne possède pas de tampon de délai ou d'état interne à réinitialiser.
+
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:400 DistortionEffect::OnSampleRateChanged JUSTIFIEE MUETTE — Le clipping utilisé par la distorsion ne dépend pas directement de la fréquence d'échantillonnage.
+
+La plus suspecte : DistortionEffect::Reset. À première vue, cette méthode est suspecte parce que l'interface IAudioEffect exige une réinitialisation de l'état interne. Cependant, l'examen de la classe montre que cet effet ne possède pas d'état interne nécessitant une réinitialisation.
+
+Ce que j'ai lu pour trancher : le fichier NkNoopCameraBackend.h et son commentaire présentant un backend fictif, le fichier NkAudioEffects.h et la classe DistortionEffect, ainsi que la définition de IAudioEffect dans NkAudio.h, notamment les contrats de Reset() et OnSampleRateChanged().
