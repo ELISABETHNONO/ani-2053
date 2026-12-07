@@ -1,0 +1,3 @@
+j'ai reclone Nkentseu verifie les dependancs ca ne donnait pas, 
+j'ai verifie la presence de NKGlad , de NKGlad.jenga, j'ai fait un git submodules le jenga build ne donnait pas 
+j'ai refait un git submodule jenga buil;d ne donne toujours pas 

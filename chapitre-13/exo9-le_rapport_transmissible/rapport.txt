@@ -1,0 +1,21 @@
+commit : 590c84c0
+
+Le symptôme :
+
+La méthode `EnqueuePriority` est censée permettre de soumettre des tâches avec différents niveaux de priorité. D'après sa documentation, les tâches de priorité haute doivent être exécutées avant celles de priorité basse. Je souhaite vérifier si ce comportement est réellement respecté.
+
+Le témoin :
+
+J'ai préparé un programme de test utilisant un `NkThreadPool` avec un seul worker et un `NkSemaphore` pour bloquer temporairement l'exécution. Deux tâches, l'une de priorité basse et l'autre de priorité haute, sont ensuite soumises au pool. Le test est réalisé deux fois, en inversant l'ordre de soumission.
+
+Ce que j'ai éliminé :
+
+Le test utilise un seul worker afin d'éviter que plusieurs tâches s'exécutent simultanément et rendent l'ordre d'exécution difficile à observer. Le sémaphore permet également de contrôler le moment où les tâches peuvent commencer.
+
+Ce que je soupçonne :
+
+En examinant l'implémentation de `EnqueuePriority`, j'ai remarqué que la méthode transmet la tâche à `Enqueue`, puis ignore explicitement le paramètre `priority`. Cela laisse penser que les priorités ne sont pas réellement prises en compte dans l'ordonnancement actuel.
+
+Ce que je n'ai pas vérifié :
+
+Je n'ai pas encore confirmé le comportement par l'exécution du témoin. Je n'ai pas non plus vérifié si une autre partie du moteur intervient dans l'ordonnancement des tâches après leur soumission.
