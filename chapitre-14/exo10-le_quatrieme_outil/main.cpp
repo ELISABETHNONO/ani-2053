@@ -8,13 +8,14 @@ using namespace std;
 int main()
 {
     map<string, int> durees;
+
     vector<string> actions = {
         "MESURE", "CARTE", "LISTE", "PROPOSITION"
     };
 
     map<string, int> premieres;
-    int premiereCarte = -1;
 
+    int premiereCarte = -1;
     int sourceAvantCarte = 0;
     int temps = 0;
     int premiereMinute = -1;
@@ -36,10 +37,17 @@ int main()
         {
             temps = minute - premiereMinute;
 
-            if (actionPrecedente == "SOURCE" &&
-                (premiereCarte == -1 || minutePrecedente < premiereCarte))
+            if (actionPrecedente != "")
             {
-                sourceAvantCarte += minute - minutePrecedente;
+                int duree = minute - minutePrecedente;
+
+                durees[actionPrecedente] += duree;
+
+                if (actionPrecedente == "SOURCE" &&
+                    (premiereCarte == -1 || minutePrecedente < premiereCarte))
+                {
+                    sourceAvantCarte += duree;
+                }
             }
 
             break;
