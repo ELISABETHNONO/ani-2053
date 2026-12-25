@@ -1,0 +1,67 @@
+COMMIT DU MOTEUR
+590c84c03
+
+1. RECHERCHE DES INCLUSIONS
+
+Commande :
+git grep -n "NkGraphDocument.h" | Select-String -NotMatch "Kernel/Runtime/NKGraph"
+
+Résultat : 3 inclusions hors du dossier NKGraph.
+
+Fichiers trouvés :
+
+- Applications/NKEditMeshHarness/src/main.cpp
+  Nature : code.
+  Classification : banc de non-régression.
+  Utilisation : appelle NkGraphDocument et BuildPlan pour vérifier le fonctionnement du système de graphes.
+
+- Applications/NkMatGraphCheck/src/main.cpp
+  Nature : code.
+  Classification : banc de vérification.
+  Utilisation : inclut NkGraphDocument.h, mais aucun appel à BuildPlan n'a été identifié dans les résultats de recherche.
+
+- Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h
+  Nature : code.
+  Classification : bibliothèque, couche 3.
+  Utilisation : inclut NkGraphDocument.h pour utiliser la grammaire des groupes, mais aucun appel à BuildPlan n'a été identifié.
+
+Bilan :
+Hors du dossier NKGraph : 3
+Inclusions dans du code : 3
+Consommateurs réels identifiés : 0
+
+2. RECHERCHE DE BUILDPLAN
+
+Commande :
+git grep -n "BuildPlan" -- . ":!Applications/NKEditMeshHarness/**" ":!Applications/NkMatGraphCheck/**"
+
+Résultats :
+- NkGraphDocument.h:122 : déclaration de BuildPlan.
+- NkGraphDocument.inl:380 : définition de BuildPlan.
+- NkGraphGroup.inl:103 : commentaire.
+- Les fichiers .md contiennent des mentions documentaires.
+- Les fichiers de tests contiennent des appels à BuildPlan.
+
+Déclaration :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:122
+
+Définition :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+
+La définition existe bien. Elle vide le plan, vérifie le document, développe le graphe avec GraphExpand, traite les erreurs et retourne le résultat.
+
+3. APPELS ET CONSOMMATEURS
+
+Les appels trouvés dans NKEditMeshHarness appartiennent à un banc de non-régression.
+
+Les appels dans Kernel/Runtime/NKGraph/tests appartiennent aux tests du module.
+
+Les bancs de test ne constituent pas des consommateurs réels de la fonctionnalité.
+
+Aucun appel de BuildPlan par un consommateur réel hors des bancs de test n'a été identifié.
+
+4. VERDICT FINAL
+
+SANS_CONSOMMATEUR
+
+BuildPlan est déclaré et défini dans NKGraph. Des bancs de test l'utilisent, mais aucun consommateur réel extérieur au cœur du système n'a été identifié.
