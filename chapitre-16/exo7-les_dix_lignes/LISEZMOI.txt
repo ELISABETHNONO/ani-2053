@@ -1,0 +1,12 @@
+Éditeur de création — outil pour assembler des éléments et les faire fonctionner.
+
+1. Double-cliquez sur l'icône de l'éditeur pour l'ouvrir.
+2. Cliquez sur « Nouveau » pour commencer un travail.
+3. Cliquez sur « Ajouter » pour placer un premier élément.
+4. Choisissez l'élément que vous voulez utiliser.
+5. Glissez l'élément pour le placer à l'endroit souhaité.
+6. Cliquez sur le petit rond qui indique le départ d'un lien.
+7. Glissez ce rond vers un autre élément pour les relier.
+8. Double-cliquez sur un élément pour modifier ses réglages.
+9. Cliquez sur « Essayer » pour vérifier le résultat.
+10. Ouvrez le guide du projet pour trouver les autres explications.
