@@ -1,0 +1,5 @@
+commit : 590c84c03
+Ou cela s'arrete : VALIDATION
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:579
+Le temoin : 5.00 ; 5.00 ; 5.00. Sans conversion, le lien entre reel et texte est refuse. Apres AllowConversion(reel, texte), le lien est accepte et le graphe produit 5.00.
+Ce que le projet devra faire : Le moteur doit verifier les compatibilites de types et permettre les conversions explicitement autorisees. Il doit refuser les liens incompatibles sans conversion declaree.
